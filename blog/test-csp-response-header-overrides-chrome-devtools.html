@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) - Delayed for Performance -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-60TFS60E2F');
+        document.addEventListener('DOMContentLoaded', () => {
+            window.setTimeout(() => {
+                if (document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js?id=G-60TFS60E2F"]')) return;
+                const script = document.createElement('script');
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=G-60TFS60E2F';
+                script.async = true;
+                document.head.appendChild(script);
+            }, 3500);
+        }, { once: true });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>How to Test CSP Response Header Changes Locally with Chrome DevTools | VitableTech Blog</title>
+    <meta name="title"
+        content="How to Test CSP Response Header Changes Locally with Chrome DevTools | VitableTech Blog">
+    <meta name="description"
+        content="Step-by-step guide to testing Content Security Policy (CSP) response header changes locally with Chrome DevTools Local Overrides. Fix img-src and connect-src errors safely before production deploy.">
+    <meta name="keywords"
+        content="Chrome DevTools Local Overrides, override response headers Chrome DevTools, Content Security Policy img-src error, connect-src WebSocket CSP, test CSP header locally, DevTools headers override, web security debugging, VitableTech DevOps">
+    <meta name="author" content="VitableTech">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="language" content="English">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url"
+        content="https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html">
+    <meta property="og:title" content="How to Test CSP Response Header Changes Locally with Chrome DevTools">
+    <meta property="og:description"
+        content="Reproduce Content Security Policy img-src and connect-src errors safely in Chrome DevTools using Local Response Header Overrides before shipping a server-side fix.">
+    <meta property="og:image"
+        content="https://vitabletech.in/images/blog-images/chrome-devtools-csp-overrides-guide.jpg">
+    <meta property="og:image:alt" content="Chrome DevTools Response Header Overrides Testing Content Security Policy">
+    <meta property="og:locale" content="en_IN">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta property="article:author" content="VitableTech">
+    <meta property="article:section" content="DevOps &amp; Web Security">
+    <meta property="article:tag"
+        content="Chrome DevTools, Content Security Policy, HTTP Headers, Web Security, Frontend Debugging, DevOps">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url"
+        content="https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html">
+    <meta name="twitter:title" content="Test CSP Response Header Changes Locally with Chrome DevTools">
+    <meta name="twitter:description"
+        content="Test narrow Content-Security-Policy header fixes (img-src, connect-src) safely with Chrome DevTools Local Overrides before updating production configs.">
+    <meta name="twitter:image"
+        content="https://vitabletech.in/images/blog-images/chrome-devtools-csp-overrides-guide.jpg">
+
+    <!-- Favicon & Manifest Tags -->
+    <link rel="icon" type="image/x-icon" href="../icons-vitabletech/favicon.ico">
+    <link rel="shortcut icon" href="../icons-vitabletech/favicon.ico" />
+    <link rel="icon" type="image/png" href="../icons-vitabletech/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../icons-vitabletech/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons-vitabletech/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="VitableTech" />
+    <link rel="manifest" href="../icons-vitabletech/site.webmanifest" />
+    <meta name="theme-color" content="#06B6D4">
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/fa-purged.css">
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- Schema.org BlogPosting, HowTo & FAQPage markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html#article",
+          "isPartOf": {
+            "@type": "WebPage",
+            "@id": "https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html"
+          },
+          "headline": "How to Test CSP Response Header Changes Locally with Chrome DevTools",
+          "description": "A step-by-step workflow for reproducing a Content Security Policy image or WebSocket error, testing a narrow header update locally with Chrome DevTools Response Header Overrides, and handing a verified fix to production.",
+          "image": "https://vitabletech.in/images/blog-images/chrome-devtools-csp-overrides-guide.jpg",
+          "author": {
+            "@type": "Organization",
+            "name": "VitableTech",
+            "url": "https://vitabletech.in"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VitableTech",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://vitabletech.in/images/logo.svg"
+            }
+          },
+          "datePublished": "2026-12-10",
+          "dateModified": "2026-12-10",
+          "articleSection": "DevOps & Web Security",
+          "keywords": "Chrome DevTools Local Overrides, Content Security Policy, CSP response headers, img-src, connect-src"
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Test a CSP Response Header Override in Chrome DevTools",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Enable Local Overrides for the document request",
+              "text": "Open Chrome DevTools Network panel, locate the top-level document request, right-click it, choose Override headers, and select a workspace folder."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Add only the missing origin to img-src or connect-src",
+              "text": "Keep all existing CSP directives intact and merge only the missing origin into img-src or wss:// origin into connect-src without creating duplicate directives."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Save the .headers file and reload",
+              "text": "Press Cmd+S or Ctrl+S to save the local header override, reload the page, and confirm in Console and Network that the resource loads cleanly."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Disable Local Overrides before server verification",
+              "text": "Turn off Local Overrides in Sources to return to live responses before handoff or post-deployment production verification."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does a Chrome DevTools Response Header Override affect other visitors or production servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Chrome DevTools Local Overrides apply strictly inside your own browser session on your local machine. They do not alter your production server, CDN, DNS, or HTTP headers received by other users."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why are page scripts blocked after overriding a Content-Security-Policy header?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Many sites emit dynamic per-response nonces or hashes in script-src. Saving a static .headers file freezes an older nonce value, causing fresh HTML scripts to fail nonce checks on reload. Never weaken script-src globally to work around this; test in staging or preserve dynamic nonce generation server-side."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between img-src and connect-src in CSP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "img-src restricts image and favicon origins, while connect-src controls script-initiated network requests such as fetch, XMLHttpRequest, EventSource, and WebSocket (wss://) connections. Only add an origin to the specific directive named in your Console error."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "If one host on a domain is allowed in CSP, are all subdomains allowed automatically?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Unless an explicit wildcard subdomain source is configured, CSP matches hostnames explicitly. Allowing toolassets.haptikapi.com does not permit haptikappimg.haptikapi.com unless it is also listed."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body class="font-sans text-gray-300 bg-dark overflow-x-hidden selection:bg-primary/30 selection:text-white">
+    <!-- Announcement Bar -->
+    <div
+        class="bg-gradient-to-r from-blue-900 via-primary to-violet-900 text-white py-2.5 overflow-hidden relative z-[100] border-b border-white/10 shadow-lg">
+        <div class="whitespace-nowrap animate-marquee flex items-center text-xs md:text-sm font-medium tracking-wide">
+            <span class="mx-8 flex items-center gap-2.5">
+                <span
+                    class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-cyan-400/20 text-cyan-300 text-xs font-bold">🌐</span>
+                <span class="text-white font-semibold">Global Engineering Partner:</span> Headquartered in India,
+                delivering cutting-edge software & AI architectures across USA, Japan, India & worldwide.
+                <a href="../contact.html"
+                    class="underline decoration-cyan-400 underline-offset-4 text-cyan-300 font-semibold hover:text-white transition-colors ml-1">Book
+                    Global Consultation →</a>
+            </span>
+            <span class="mx-8 flex items-center gap-2.5">
+                <span
+                    class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-violet-400/20 text-violet-300 text-xs font-bold">🚀</span>
+                <span class="text-white font-semibold">DevOps & Cloud Innovation:</span> Scalable edge architectures,
+                Cloudflare Zero Trust, and high-performance serverless setups.
+                <a href="../projects.html"
+                    class="underline decoration-violet-400 underline-offset-4 text-violet-300 font-semibold hover:text-white transition-colors ml-1">Explore
+                    Projects →</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- Floating Social Media Bar (Desktop Left) -->
+    <div
+        class="fixed left-0 top-1/2 transform -translate-y-1/2 z-50 hidden xl:flex flex-col gap-3 p-2.5 liquid-glass-dark rounded-r-2xl border-l-0 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+        <a href="https://github.com/vitabletech" target="_blank" aria-label="Visit our GitHub"
+            class="w-10 h-10 bg-slate-900/80 text-gray-300 hover:text-white rounded-xl flex items-center justify-center border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:scale-110 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 group">
+            <i class="fab fa-github text-lg group-hover:rotate-6 transition-transform"></i>
+            <span class="sr-only">GitHub</span>
+        </a>
+        <a href="https://www.facebook.com/vitabletech" target="_blank" aria-label="Visit our Facebook"
+            class="w-10 h-10 bg-slate-900/80 text-gray-300 hover:text-white rounded-xl flex items-center justify-center border border-white/10 hover:border-blue-500/50 hover:bg-blue-600/10 hover:scale-110 hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-300 group">
+            <i class="fab fa-facebook-f text-lg group-hover:rotate-6 transition-transform"></i>
+            <span class="sr-only">Facebook</span>
+        </a>
+        <a href="https://www.youtube.com/@vitabletech" target="_blank" aria-label="Visit our YouTube"
+            class="w-10 h-10 bg-slate-900/80 text-gray-300 hover:text-white rounded-xl flex items-center justify-center border border-white/10 hover:border-red-500/50 hover:bg-red-600/10 hover:scale-110 hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all duration-300 group">
+            <i class="fab fa-youtube text-lg group-hover:rotate-6 transition-transform"></i>
+            <span class="sr-only">YouTube</span>
+        </a>
+        <a href="https://wa.me/916280671085" target="_blank" aria-label="Contact us on WhatsApp"
+            class="w-10 h-10 bg-slate-900/80 text-gray-300 hover:text-white rounded-xl flex items-center justify-center border border-white/10 hover:border-green-500/50 hover:bg-green-600/10 hover:scale-110 hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transition-all duration-300 group">
+            <i class="fab fa-whatsapp text-lg group-hover:rotate-6 transition-transform"></i>
+            <span class="sr-only">WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/vitabletech" target="_blank" aria-label="Visit our Instagram"
+            class="w-10 h-10 bg-slate-900/80 text-gray-300 hover:text-white rounded-xl flex items-center justify-center border border-white/10 hover:border-pink-500/50 hover:bg-pink-600/10 hover:scale-110 hover:shadow-[0_0_20px_rgba(236,72,153,0.4)] transition-all duration-300 group">
+            <i class="fab fa-instagram text-xl group-hover:rotate-6 transition-transform"></i>
+            <span class="sr-only">Instagram</span>
+        </a>
+    </div>
+
+    <!-- HEADER / LIQUID GLASS NAVBAR -->
+    <header id="main-navbar"
+        class="sticky top-0 z-50 transition-all duration-300 py-5 bg-slate-950/50 backdrop-blur-2xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+
+                <!-- Liquid Logo -->
+                <a href="../index.html#home"
+                    class="flex items-center gap-3.5 group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl p-1">
+                    <div
+                        class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-primary via-secondary to-accent p-0.5 shadow-[0_0_25px_rgba(37,99,235,0.4)] group-hover:shadow-[0_0_35px_rgba(6,182,212,0.6)] transition-all duration-500 flex items-center justify-center overflow-hidden liquid-shine">
+                        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                            <img loading="eager" fetchpriority="high" src="../images/logo.svg" alt="VitableTech Logo"
+                                class="h-6 w-6 transform group-hover:scale-110 transition-transform duration-300"
+                                width="24" height="24" onerror="this.style.display='none'" />
+                            <span
+                                class="font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500"
+                                style="display:none;">VT</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="font-extrabold text-xl tracking-tight leading-none flex items-center gap-1">
+                            <span class="text-white group-hover:text-cyan-300 transition-colors">Vitable</span><span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">Tech</span>
+                        </div>
+                        <span
+                            class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold group-hover:text-gray-300 transition-colors mt-0.5">Global
+                            Enterprise SaaS</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav
+                    class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/60 p-1.5 rounded-full border border-white/10 shadow-inner backdrop-blur-md">
+                    <a href="../about.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 transition-all duration-200">About</a>
+                    <a href="../services/index.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 transition-all duration-200">Services</a>
+                    <a href="../projects.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 transition-all duration-200">Projects
+                        & Work</a>
+                    <a href="../portfolio.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 transition-all duration-200">Live
+                        Portfolio</a>
+                    <a href="../insights.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-cyan-300 bg-white/10 border border-white/15 transition-all duration-200">Insights
+                        &amp; Blog</a>
+                    <a href="../pricing.html"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold text-gray-200 hover:text-white hover:bg-white/10 transition-all duration-200">Pricing</a>
+                </nav>
+
+                <!-- Right Action / Primary CTA -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="../contact.html"
+                        class="shiny-btn magnetic-btn px-6 py-2.5 rounded-full font-semibold text-xs text-white shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.6)] flex items-center gap-2 border border-white/20 bg-white/10">
+                        <span>Start Your Project</span>
+                        <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu"
+                        class="p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-gray-300 hover:text-white hover:border-cyan-400/40 focus:outline-none transition-colors active:scale-95">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header Hero -->
+    <section class="gradient-bg py-20 text-white text-center relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-4">
+                <span><i class="fas fa-shield-alt mr-1.5"></i> Chrome DevTools · Web Security &amp; Debugging</span>
+            </div>
+            <h1
+                class="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-6 max-w-5xl mx-auto leading-tight tracking-tight">
+                Test CSP Response Header Changes <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400">Locally
+                    with Chrome DevTools</span>
+            </h1>
+            <p class="text-lg md:text-xl text-cyan-200 max-w-3xl mx-auto mb-8 font-medium">
+                A safe, step-by-step workflow for reproducing Content Security Policy <code>img-src</code> and
+                <code>connect-src</code> errors using Local Overrides, verifying the fix cleanly, and handing off
+                production changes.
+            </p>
+            <div class="flex items-center justify-center gap-4 text-sm font-medium flex-wrap">
+                <span class="flex items-center text-gray-300"><i class="far fa-calendar-alt mr-2 text-cyan-400"></i>
+                    December 2026</span>
+                <span class="flex items-center text-gray-300"><i class="far fa-clock mr-2 text-violet-400"></i> 8 min
+                    read</span>
+                <a href="#step-by-step"
+                    class="flex items-center gap-2 px-5 py-2 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 transition-all text-xs font-bold">
+                    <i class="fas fa-terminal text-xs"></i> Step-by-Step Workflow &rarr;
+                </a>
+                <a href="#csp-directives-table"
+                    class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all text-xs font-bold">
+                    <i class="fas fa-check-circle text-xs text-emerald-400"></i> CSP Directive Reference
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content Section -->
+    <section class="py-16 md:py-24 bg-slate-900/40 border-y border-white/5">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl flex flex-col lg:flex-row gap-12">
+
+            <!-- Main Article Column -->
+            <div class="w-full lg:w-2/3">
+
+                <!-- Hero Banner Image (First Real Step Screenshot) -->
+                <figure
+                    class="mb-10 rounded-3xl overflow-hidden shadow-2xl border border-cyan-500/30 relative group bg-slate-950">
+                    <img src="../images/blog-images/csp-devtools-choosing-override-content.png"
+                        alt="Chrome DevTools Network Panel right-click menu showing Override headers and Override content options"
+                        class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+                        loading="eager" decoding="async">
+                    <figcaption
+                        class="p-4 text-xs md:text-sm text-gray-300 bg-slate-950/90 backdrop-blur-md border-t border-white/10 flex items-center justify-between">
+                        <span><strong class="text-white">First Step in Network:</strong> Right-click the document request and choose <strong class="text-cyan-300">Override headers</strong> (above <em>Override content</em>) to test local CSP rules. <em>(Screenshot: Chrome for Developers)</em></span>
+                        <span class="text-cyan-400 font-bold uppercase text-[10px] hidden sm:inline">Step 1 Preview</span>
+                    </figcaption>
+                </figure>
+
+                <!-- Share Buttons -->
+                <div class="flex flex-wrap items-center gap-4 mb-8 pb-8 border-b border-white/10">
+                    <span class="text-sm font-semibold text-gray-400">Share this debugging guide:</span>
+                    <div class="flex items-center gap-3">
+                        <a href="javascript:void(0)"
+                            onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), 'facebook-share-dialog', 'width=800,height=600'); return false;"
+                            class="w-10 h-10 rounded-full bg-blue-600/20 text-blue-400 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"
+                            title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)"
+                            onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('How to Test CSP Response Header Changes Locally with Chrome DevTools:'), 'twitter-share-dialog', 'width=800,height=600'); return false;"
+                            class="w-10 h-10 rounded-full bg-slate-700/50 text-gray-300 flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                            title="Share on X"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)"
+                            onclick="window.open('https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(window.location.href), 'linkedin-share-dialog', 'width=800,height=600'); return false;"
+                            class="w-10 h-10 rounded-full bg-blue-700/20 text-blue-500 flex items-center justify-center hover:bg-blue-700 hover:text-white transition-colors"
+                            title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="javascript:void(0)"
+                            onclick="window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent('Test CSP response header fixes safely in Chrome DevTools: ' + window.location.href), 'whatsapp-share-dialog', 'width=800,height=600'); return false;"
+                            class="w-10 h-10 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center hover:bg-green-500 hover:text-white transition-colors"
+                            title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Article Body -->
+                <article class="mx-auto text-gray-300 leading-relaxed space-y-6 text-lg">
+
+                    <!-- Opening Scenario Card -->
+                    <div
+                        class="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-blue-950/60 via-slate-900 to-slate-950 border border-cyan-500/30 shadow-xl">
+                        <span
+                            class="text-[10px] uppercase tracking-widest font-extrabold text-cyan-300 bg-cyan-400/10 px-2.5 py-1 rounded-full border border-cyan-400/20">The
+                            Browser Error</span>
+                        <h2 class="text-xl md:text-2xl text-white font-bold mt-3 mb-3 leading-snug">
+                            Why Chrome Blocks Embedded Third-Party Assets Under CSP
+                        </h2>
+                        <p class="text-gray-300 text-base leading-relaxed">
+                            A web page tries to load a chatbot asset from <code
+                                class="text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded text-sm">haptikappimg.haptikapi.com</code>,
+                            but the server's <code
+                                class="text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded text-sm">Content-Security-Policy</code>
+                            header does not permit that origin inside <code
+                                class="text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded text-sm">img-src</code>. Chrome
+                            immediately blocks the request. Using a local Response Header Override lets engineers verify
+                            the exact policy update in their own browser session before proposing a server or CDN
+                            release.
+                        </p>
+                    </div>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Section 1: What a Response Header Override Does -->
+                    <h2 id="what-override-does"
+                        class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight flex items-center gap-3">
+                        <span
+                            class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 inline-flex items-center justify-center text-lg border border-cyan-500/30 flex-shrink-0"><i
+                                class="fas fa-shield-alt"></i></span>
+                        <span>What a Chrome Response Header Override Actually Does</span>
+                    </h2>
+
+                    <p>
+                        Chrome DevTools <strong class="text-white">Local Overrides</strong> stores a local copy of
+                        selected resources and HTTP response headers on your machine. Once active, Chrome swaps in your
+                        edited response headers strictly for your local browser profile—leaving the origin server,
+                        reverse proxy, CDN, DNS, and every real visitor completely untouched.
+                    </p>
+
+                    <p>
+                        That makes Local Overrides ideal for controlled security diagnostics—not a production
+                        deployment. In this walkthrough, we test whether allowing the chatbot image host inside <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">img-src</code> restores the
+                        image, and explain how to test a blocked WebSocket host inside <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">connect-src</code>
+                        separately if needed.
+                    </p>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Section 2: Identify the Blocked Directive -->
+                    <h2 id="identify-directive"
+                        class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight flex items-center gap-3">
+                        <span
+                            class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 inline-flex items-center justify-center text-lg border border-blue-500/30 flex-shrink-0"><i
+                                class="fas fa-laptop-code"></i></span>
+                        <span>Before You Start: Identify the Blocked CSP Directive</span>
+                    </h2>
+
+                    <ol class="space-y-4 my-6">
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <span
+                                class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                            <span class="text-sm text-gray-300"><strong class="text-white">Open Chrome
+                                    DevTools:</strong> Visit the affected page and press <kbd
+                                    class="px-2 py-0.5 rounded bg-slate-800 border border-white/20 text-xs font-mono text-cyan-300">&#8984;&#8997;I</kbd>
+                                on macOS or <kbd
+                                    class="px-2 py-0.5 rounded bg-slate-800 border border-white/20 text-xs font-mono text-cyan-300">Ctrl+Shift+I</kbd>
+                                on Windows/Linux.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <span
+                                class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                            <span class="text-sm text-gray-300"><strong class="text-white">Inspect the Console
+                                    Error:</strong> Switch to the <strong>Console</strong> tab and trigger the
+                                component. Read the full CSP violation message—it explicitly names both the enforced
+                                directive (e.g., <code class="text-cyan-300">img-src</code>) and the refused origin
+                                URL.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-4 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <span
+                                class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                            <span class="text-sm text-gray-300"><strong class="text-white">Locate the Top-Level Document
+                                    Response:</strong> Open the <strong>Network</strong> panel, enable <strong>Preserve
+                                    log</strong>, and reload. Click the main page request (<code
+                                    class="text-cyan-300">Type: document</code>) and inspect <strong>Headers &rarr;
+                                    Response Headers</strong> for <code
+                                    class="text-cyan-300">content-security-policy</code>.</span>
+                        </li>
+                    </ol>
+
+                    <div class="p-6 rounded-2xl bg-amber-950/30 border border-amber-500/30 my-6 flex items-start gap-4">
+                        <i class="fas fa-exclamation-triangle text-amber-400 text-xl mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-base font-bold text-amber-300 mb-1">Check the Exact Hostname First</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                In our example error, the requested image origin is <code
+                                    class="text-cyan-300">https://haptikappimg.haptikapi.com</code>. Even if the
+                                existing CSP already permits another subdomain like <code
+                                    class="text-cyan-300">toolassets.haptikapi.com</code>, CSP does <strong>not</strong>
+                                grant automatic permission across sibling subdomains unless an explicit wildcard
+                                subdomain source is configured.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Step-by-Step Section -->
+                    <h2 id="step-by-step"
+                        class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight flex items-center gap-3">
+                        <span
+                            class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 inline-flex items-center justify-center text-lg border border-emerald-500/30 flex-shrink-0"><i
+                                class="fas fa-terminal"></i></span>
+                        <span>Step-by-Step: Testing CSP Header Overrides Locally</span>
+                    </h2>
+
+                    <h3 class="text-xl font-bold text-white mt-8 mb-4">Step 1: Turn On Local Overrides for the Document
+                        Request</h3>
+                    <ol class="space-y-3 my-4 text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-400 mt-1.5 text-sm flex-shrink-0"></i>
+                            <span>In the <strong>Network</strong> tab, right-click the top-level document request and
+                                select <strong>Override headers</strong> (label wording can vary slightly across Chrome
+                                releases).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-400 mt-1.5 text-sm flex-shrink-0"></i>
+                            <span>When DevTools prompts at the top of the panel, click <strong>Select folder</strong>
+                                and choose a dedicated local workspace directory.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-400 mt-1.5 text-sm flex-shrink-0"></i>
+                            <span>Click <strong>Allow</strong> on the Chrome confirmation bar to grant DevTools
+                                read/write access to save your local <code
+                                    class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">.headers</code>
+                                file.</span>
+                        </li>
+                    </ol>
+
+                    <!-- Real Step 1 Screenshots -->
+                    <div class="grid md:grid-cols-2 gap-5 my-6">
+                        <figure class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950 shadow-lg">
+                            <img src="../images/blog-images/csp-devtools-select-folder.png"
+                                alt="Chrome DevTools prompt asking to select a folder to store override files"
+                                class="w-full h-auto object-cover" loading="lazy" decoding="async">
+                            <figcaption class="p-3 text-xs text-gray-300 bg-slate-950/90 border-t border-white/10">
+                                <strong class="text-white">Step 1a:</strong> Click <strong class="text-cyan-300">Select
+                                    folder</strong> in the Network banner to pick a workspace folder. <em>(Screenshot:
+                                    Chrome for Developers)</em>
+                            </figcaption>
+                        </figure>
+                        <figure class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950 shadow-lg">
+                            <img src="../images/blog-images/csp-devtools-allow-access.png"
+                                alt="Chrome DevTools confirmation prompt asking to Allow access to local overrides folder"
+                                class="w-full h-auto object-cover" loading="lazy" decoding="async">
+                            <figcaption class="p-3 text-xs text-gray-300 bg-slate-950/90 border-t border-white/10">
+                                <strong class="text-white">Step 1b:</strong> Click <strong
+                                    class="text-cyan-300">Allow</strong> so DevTools can write your local override
+                                rules. <em>(Screenshot: Chrome for Developers)</em>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mt-8 mb-4">Step 2: Merge Only the Missing Origin Into the
+                        Policy</h3>
+                    <p>
+                        Keep every existing directive intact inside your overridden <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">Content-Security-Policy</code>
+                        header inside <strong>Network &rarr; Headers &rarr; Response Headers</strong> and append only
+                        the missing origin to <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">img-src</code>. Do
+                        <strong>not</strong> overwrite the entire header with just this snippet—merge it into your
+                        existing directives:
+                    </p>
+
+                    <figure class="my-6 rounded-2xl overflow-hidden border border-cyan-500/20 bg-slate-950 shadow-xl">
+                        <img src="../images/blog-images/csp-devtools-response-headers-editor.png"
+                            alt="Chrome DevTools Network Response Headers inline editor with .headers file link and Add header button"
+                            class="w-full h-auto object-cover" loading="lazy" decoding="async">
+                        <figcaption class="p-4 text-xs text-gray-300 bg-slate-950/90 border-t border-white/10">
+                            <strong class="text-white">Step 2: Response Headers Inline Editor:</strong> Hover any
+                            response header row to edit its value in place, click <strong class="text-cyan-300">+ Add
+                                header</strong>, or jump straight to the <code class="text-cyan-300">.headers</code>
+                            file. <em>(Screenshot: Chrome for Developers)</em>
+                        </figcaption>
+                    </figure>
+
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950 my-4 shadow-lg">
+                        <div
+                            class="px-4 py-2 bg-slate-900 border-b border-white/10 flex items-center justify-between text-xs text-gray-400 font-mono">
+                            <span>.headers — img-src directive addition</span>
+                            <span class="text-cyan-400">CSP Fragment</span>
+                        </div>
+                        <pre
+                            class="p-5 overflow-x-auto text-sm text-cyan-200 font-mono"><code>img-src 'self' data: blob: ... https://haptikappimg.haptikapi.com;</code></pre>
+                    </div>
+
+                    <p>
+                        If your response currently relies on <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">default-src</code> without
+                        a dedicated <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">img-src</code>, add <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">img-src</code> explicitly
+                        using the existing image-compatible sources plus the new host—never declare duplicate <code
+                            class="text-cyan-300">img-src</code> directives.
+                    </p>
+
+                    <p>
+                        If a separate Console violation shows a blocked WebSocket endpoint, update <code
+                            class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded text-sm">connect-src</code> using
+                        the exact <code class="text-cyan-300">wss://</code> scheme:
+                    </p>
+
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950 my-4 shadow-lg">
+                        <div
+                            class="px-4 py-2 bg-slate-900 border-b border-white/10 flex items-center justify-between text-xs text-gray-400 font-mono">
+                            <span>.headers — connect-src directive addition</span>
+                            <span class="text-violet-400">WebSocket / API</span>
+                        </div>
+                        <pre
+                            class="p-5 overflow-x-auto text-sm text-cyan-200 font-mono"><code>connect-src 'self' ... wss://mqtt-emqx.haptik.me;</code></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mt-8 mb-4">Step 3: Save, Reload &amp; Record Evidence</h3>
+                    <ol class="space-y-3 my-4 text-base">
+                        <li class="flex items-start gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-1">1</span>
+                            <span>Save your <code class="text-cyan-300">.headers</code> edit with <kbd
+                                    class="px-2 py-0.5 rounded bg-slate-800 border border-white/20 text-xs font-mono text-cyan-300">&#8984;S</kbd>
+                                or <kbd
+                                    class="px-2 py-0.5 rounded bg-slate-800 border border-white/20 text-xs font-mono text-cyan-300">Ctrl+S</kbd>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-1">2</span>
+                            <span>Reload the page while DevTools remains open. Confirm the purple override dot appears
+                                next to the document request and the <strong>Headers</strong> tab tooltip states:
+                                <em>"This response contains headers which are overridden by DevTools"</em>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-1">3</span>
+                            <span>Check the <strong>Console</strong> and verify the asset returns <code
+                                    class="text-emerald-400">200 OK</code> in Network and renders properly on screen.
+                                Document the original policy, exact origin added, and whether any secondary directives
+                                still fail.</span>
+                        </li>
+                    </ol>
+
+                    <figure
+                        class="my-6 rounded-2xl overflow-hidden border border-emerald-500/20 bg-slate-950 shadow-xl">
+                        <img src="../images/blog-images/csp-devtools-modify-header.png"
+                            alt="Chrome DevTools purple override dot on Headers tab showing modified green header highlight"
+                            class="w-full h-auto object-cover" loading="lazy" decoding="async">
+                        <figcaption class="p-4 text-xs text-gray-300 bg-slate-950/90 border-t border-white/10">
+                            <strong class="text-white">Step 3: Overridden Header Verification:</strong> Green
+                            highlighting confirms added/edited header values, and the purple dot on the <strong
+                                class="text-cyan-300">Headers</strong> tab confirms DevTools is applying your local
+                            override. <em>(Screenshot: Chrome for Developers)</em>
+                        </figcaption>
+                    </figure>
+
+                    <h3 class="text-xl font-bold text-white mt-8 mb-4">Step 4: Manage Rules &amp; Disable Local
+                        Overrides Before Verification</h3>
+                    <p>
+                        You can review or edit all local header rules directly inside <strong>Sources &rarr; Overrides
+                            &rarr; <code>.headers</code></strong>. Before testing the live server or comparing baseline
+                        production behavior, uncheck <strong>Enable Local Overrides</strong> (or delete the rule) so
+                        Chrome reads real server headers again.
+                    </p>
+
+                    <figure class="my-6 rounded-2xl overflow-hidden border border-white/10 bg-slate-950 shadow-xl">
+                        <img src="../images/blog-images/csp-devtools-edit-headers-file.png"
+                            alt="Chrome DevTools Sources Overrides tab showing Enable Local Overrides checkbox and .headers rule editor"
+                            class="w-full h-auto object-cover" loading="lazy" decoding="async">
+                        <figcaption class="p-4 text-xs text-gray-300 bg-slate-950/90 border-t border-white/10">
+                            <strong class="text-white">Step 4: Sources &rarr; Overrides Panel:</strong> Manage multi-URL
+                            <code class="text-cyan-300">Apply to:</code> patterns in <code
+                                class="text-cyan-300">.headers</code> or uncheck <strong class="text-cyan-300">Enable
+                                Local Overrides</strong> cleanly after testing. <em>(Screenshot: Chrome for
+                                Developers)</em>
+                        </figcaption>
+                    </figure>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Directives Comparison Table -->
+                    <h2 id="csp-directives-table" class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight">
+                        CSP Directives Quick Reference for Debugging
+                    </h2>
+
+                    <div class="overflow-x-auto rounded-2xl border border-white/10 my-6">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-800 text-white uppercase text-xs tracking-wider">
+                                <tr>
+                                    <th class="px-4 py-3 text-cyan-300">Directive</th>
+                                    <th class="px-4 py-3">What It Controls</th>
+                                    <th class="px-4 py-3">Local Override Pitfall</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5">
+                                <tr class="bg-slate-900/40 hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-4 py-3 font-mono font-bold text-cyan-300">img-src</td>
+                                    <td class="px-4 py-3 text-gray-300">Images, favicons, avatars &amp; tracking pixels
+                                    </td>
+                                    <td class="px-4 py-3 text-gray-400">Adjacent subdomains are blocked unless
+                                        explicitly listed.</td>
+                                </tr>
+                                <tr class="bg-slate-900/60 hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-4 py-3 font-mono font-bold text-violet-300">connect-src</td>
+                                    <td class="px-4 py-3 text-gray-300">Fetch, XHR, EventSource &amp; WebSocket
+                                        (<code>wss://</code>)</td>
+                                    <td class="px-4 py-3 text-gray-400">Adding <code>https://</code> does not cover
+                                        <code>wss://</code> sockets.</td>
+                                </tr>
+                                <tr class="bg-slate-900/40 hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-4 py-3 font-mono font-bold text-amber-300">script-src</td>
+                                    <td class="px-4 py-3 text-gray-300">JavaScript bundles, inline scripts &amp; hashes
+                                    </td>
+                                    <td class="px-4 py-3 text-gray-400">Saved static nonces go stale across
+                                        reloads—never weaken script policy!</td>
+                                </tr>
+                                <tr class="bg-slate-900/60 hover:bg-slate-800/40 transition-colors">
+                                    <td class="px-4 py-3 font-mono font-bold text-emerald-300">default-src</td>
+                                    <td class="px-4 py-3 text-gray-300">Fallback directive when specific directives are
+                                        absent</td>
+                                    <td class="px-4 py-3 text-gray-400">Ignored once an explicit <code>img-src</code> or
+                                        <code>connect-src</code> exists.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Troubleshooting Grid -->
+                    <h2 id="troubleshooting"
+                        class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight flex items-center gap-3">
+                        <span
+                            class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 inline-flex items-center justify-center text-lg border border-amber-500/30 flex-shrink-0"><i
+                                class="fas fa-lock"></i></span>
+                        <span>Troubleshooting Common Override Surprises</span>
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-5 my-6">
+                        <div class="p-5 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <h3 class="text-base font-bold text-white mb-2">1. Image Still Blocked on Reload</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Verify that you edited the document
+                                response actually matching the navigated URL (watch redirects or trailing slashes) and
+                                placed the host inside <code>img-src</code> with matching scheme and spelling.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <h3 class="text-base font-bold text-white mb-2">2. Multiple CSP Headers Present</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Enforced policies intersect cleanly—if a
+                                CDN and an origin server both emit CSP headers (or a <code>&lt;meta&gt;</code> CSP
+                                exists), an origin must pass <em>every</em> policy to load.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <h3 class="text-base font-bold text-white mb-2">3. Page Scripts Break After Reload</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">If the server issues dynamic per-request
+                                nonces inside <code>script-src</code>, your saved <code>.headers</code> snapshot locks
+                                in an old nonce. Never add <code>'unsafe-inline'</code>; test nonce-based policies on
+                                staging instead.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/60 border border-white/10">
+                            <h3 class="text-base font-bold text-white mb-2">4. Safe Production Handoff</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">Commit the narrow directive change inside
+                                your reverse proxy, NGINX, Cloudflare Transform Rule, or app middleware—never copy the
+                                static DevTools dump directly into production.</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- Embedded Video Walkthrough -->
+                    <div
+                        class="my-8 p-6 rounded-3xl bg-gradient-to-br from-red-950/40 via-slate-900 to-slate-950 border border-red-500/30 space-y-5 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-red-400 font-black">VitableTech
+                                    Video Walkthrough</span>
+                                <h2 class="text-xl font-bold text-white mt-1">Watch: Using Chrome DevTools Local
+                                    Overrides</h2>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=4cqXcw1Z-GM" target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-xs font-bold text-red-400 hover:text-white transition-colors">
+                                <i class="fab fa-youtube text-base"></i> Watch on YouTube <i
+                                    class="fas fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            This quick video from VitableTech demonstrates overriding front-end resources inside Chrome
+                            Developer Tools; the exact same Overrides workspace powers local HTTP response header
+                            testing.
+                        </p>
+                        <div
+                            class="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black shadow-lg">
+                            <iframe class="absolute inset-0 w-full h-full"
+                                src="https://www.youtube.com/embed/4cqXcw1Z-GM"
+                                title="How to Override Files and Headers Using Chrome Developer Tools | VitableTech"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+                                loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <hr class="my-10 border-white/10">
+
+                    <!-- FAQ Section -->
+                    <h2 id="faq" class="text-3xl font-bold text-white mt-12 mb-6 tracking-tight">
+                        Frequently Asked Questions (FAQ)
+                    </h2>
+
+                    <div class="space-y-4 my-8">
+                        <details
+                            class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary
+                                class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300">
+                                <span>Does a Chrome DevTools Response Header Override affect other visitors or
+                                    production servers?</span>
+                                <span class="text-cyan-400 group-open:rotate-180 transition-transform"><i
+                                        class="fas fa-arrow-down"></i></span>
+                            </summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+                                No. Chrome DevTools Local Overrides apply strictly inside your own browser session on
+                                your computer. They do not change the live origin server, CDN configuration, DNS
+                                records, or HTTP headers seen by other visitors.
+                            </p>
+                        </details>
+
+                        <details
+                            class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary
+                                class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300">
+                                <span>Why do page scripts break after overriding a Content-Security-Policy
+                                    header?</span>
+                                <span class="text-cyan-400 group-open:rotate-180 transition-transform"><i
+                                        class="fas fa-arrow-down"></i></span>
+                            </summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+                                Many modern apps generate fresh per-response cryptographic nonces inside
+                                <code>script-src</code>. A local <code>.headers</code> snapshot freezes the old nonce
+                                from the first request, causing fresh HTML script tags to mismatch on reload. Test
+                                nonce-protected policies in staging rather than loosening <code>script-src</code>.
+                            </p>
+                        </details>
+
+                        <details
+                            class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary
+                                class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300">
+                                <span>What is the difference between img-src and connect-src in CSP?</span>
+                                <span class="text-cyan-400 group-open:rotate-180 transition-transform"><i
+                                        class="fas fa-arrow-down"></i></span>
+                            </summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+                                <code>img-src</code> governs image and icon loads, whereas <code>connect-src</code>
+                                governs script-initiated connections such as <code>fetch</code>, XHR, EventSource, and
+                                secure WebSockets (<code>wss://</code>). Only update whichever directive your Console
+                                error identifies.
+                            </p>
+                        </details>
+
+                        <details
+                            class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary
+                                class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300">
+                                <span>If one subdomain is allowed in CSP, are all sibling subdomains allowed?</span>
+                                <span class="text-cyan-400 group-open:rotate-180 transition-transform"><i
+                                        class="fas fa-arrow-down"></i></span>
+                            </summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+                                No. CSP checks hostnames literally unless a wildcard subdomain source is specified.
+                                Allowing <code>toolassets.haptikapi.com</code> does not automatically permit
+                                <code>haptikappimg.haptikapi.com</code>.
+                            </p>
+                        </details>
+                    </div>
+
+                    <!-- Official References & Topic Cluster -->
+                    <div class="my-10 p-6 rounded-2xl bg-slate-900/90 border border-white/10 space-y-5">
+                        <div>
+                            <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2"><i
+                                    class="fas fa-globe text-cyan-400"></i> Official Documentation References</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li><a class="text-cyan-300 hover:text-white underline"
+                                        href="https://developer.chrome.com/docs/devtools/overrides" target="_blank"
+                                        rel="noopener noreferrer">Chrome DevTools: Override web content and HTTP
+                                        response headers locally</a></li>
+                                <li><a class="text-cyan-300 hover:text-white underline"
+                                        href="https://developer.chrome.com/docs/devtools/network/reference"
+                                        target="_blank" rel="noopener noreferrer">Chrome DevTools Network Panel
+                                        Reference</a></li>
+                                <li><a class="text-cyan-300 hover:text-white underline"
+                                        href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+                                        target="_blank" rel="noopener noreferrer">MDN: Content-Security-Policy Response
+                                        Header</a></li>
+                                <li><a class="text-cyan-300 hover:text-white underline"
+                                        href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src"
+                                        target="_blank" rel="noopener noreferrer">MDN: CSP img-src Directive</a></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-white/10">
+                            <h4 class="text-sm font-bold text-white mb-2">More DevOps &amp; Backend Engineering Guides
+                                on VitableTech:</h4>
+                            <ul class="space-y-1.5 text-sm">
+                                <li><a href="./what-is-pgbouncer-postgresql-connection-pooling-guide.html"
+                                        class="text-cyan-300 hover:text-white underline font-semibold">&rarr; What is
+                                        PgBouncer? PostgreSQL Connection Pooling Explained</a></li>
+                                <li><a href="./turn-old-android-phone-into-server-dukoi-guide.html"
+                                        class="text-cyan-300 hover:text-white underline font-semibold">&rarr; Turn an
+                                        Old Android Phone into a Low-Power Server with Dukoi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </article>
+            </div>
+
+            <!-- Right Sidebar Column (All VitableTech Marketing, Checklist & Trending Reads) -->
+            <aside class="w-full lg:w-1/3 lg:sticky lg:top-28 self-start space-y-8 mt-12 lg:mt-0">
+                <!-- Primary VitableTech Marketing & Consulting CTA Card -->
+                <div
+                    class="liquid-glass-card border border-cyan-500/40 rounded-2xl p-6 shadow-[0_0_30px_rgba(6,182,212,0.18)] bg-gradient-to-br from-blue-950/80 via-slate-900 to-cyan-950/70">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span
+                            class="text-[10px] font-black uppercase tracking-widest text-cyan-300 bg-cyan-400/10 px-2.5 py-1 rounded-full border border-cyan-400/20">🚀
+                            Powers Businesses</span>
+                        <span class="text-[11px] text-emerald-400 font-bold">DevOps &amp; AppSec</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2 leading-snug">
+                        Need Hardened CSP, Cloudflare Security, or Custom DevOps?
+                    </h3>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-5">
+                        Partner with <strong>VitableTech</strong> to audit Content Security Policies, zero-trust edge
+                        headers, CI/CD pipelines, and scalable web/AI architectures without breaking embedded
+                        integrations.
+                    </p>
+                    <div class="space-y-3">
+                        <a href="../contact.html?service=devops-cloud"
+                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-center text-xs transition-all shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Request Security / DevOps Review</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/916280671085?text=Hi%20VitableTech%2C%20I%20read%20your%20Chrome%20DevTools%20CSP%20guide%20and%20need%20help%20with%20web%20security%20or%20DevOps."
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3 px-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-center text-xs transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                        <a href="../services/devops-cloud.html"
+                            class="block w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-colors">
+                            Explore Cloud &amp; DevOps Services
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CSP Verification Checklist Card -->
+                <div class="liquid-glass-card rounded-2xl p-6 bg-slate-900/70">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2"><i
+                            class="fas fa-check-circle text-emerald-400"></i> Quick Override Checklist</h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between"><span class="text-gray-400">Target Request:</span><span
+                                class="text-white font-semibold"><code>document</code> response</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Images Directive:</span><span
+                                class="text-cyan-300 font-semibold"><code>img-src</code></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">WebSockets / API:</span><span
+                                class="text-violet-300 font-semibold"><code>connect-src (wss://)</code></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Avoid Wildcards:</span><span
+                                class="text-amber-300 font-semibold">No <code>'unsafe-inline'</code></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Final Step:</span><span
+                                class="text-emerald-400 font-semibold">Disable Overrides &amp; Ship</span></div>
+                    </div>
+                </div>
+
+                <!-- Trending Engineering Reads -->
+                <div class="liquid-glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2"><i
+                            class="fas fa-fire text-orange-500"></i> Trending Dev &amp; AI</h3>
+                    <div class="space-y-6">
+                        <a href="./what-is-pgbouncer-postgresql-connection-pooling-guide.html"
+                            class="group flex gap-4 items-start">
+                            <div
+                                class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 bg-slate-950">
+                                <img src="../images/blog-images/pgbouncer-postgresql-connection-pooling-guide.jpg"
+                                    alt="PgBouncer PostgreSQL Pooling"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                                    loading="lazy">
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-cyan-400 tracking-wider">Database
+                                    DevOps</span>
+                                <h4
+                                    class="text-sm font-bold text-gray-200 group-hover:text-cyan-300 transition-colors line-clamp-2">
+                                    What is PgBouncer? PostgreSQL Connection Pooling Explained</h4>
+                            </div>
+                        </a>
+                        <a href="./turn-old-android-phone-into-server-dukoi-guide.html"
+                            class="group flex gap-4 items-start">
+                            <div
+                                class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 bg-slate-950">
+                                <img src="../images/blog-images/dukoi-android-server-guide.jpg"
+                                    alt="Dukoi Android Server"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                                    loading="lazy">
+                            </div>
+                            <div>
+                                <span
+                                    class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Self-Hosting</span>
+                                <h4
+                                    class="text-sm font-bold text-gray-200 group-hover:text-emerald-300 transition-colors line-clamp-2">
+                                    Turn an Old Android Phone into a 24/7 Server with Dukoi</h4>
+                            </div>
+                        </a>
+                        <a href="./chatgpt-slash-commands-list.html" class="group flex gap-4 items-start">
+                            <div
+                                class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 bg-slate-950">
+                                <img src="../images/blog-images/chatgpt-slash-commands.png" alt="ChatGPT Slash Commands"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                                    loading="lazy">
+                            </div>
+                            <div>
+                                <span
+                                    class="text-[10px] uppercase font-bold text-amber-400 tracking-wider">Productivity</span>
+                                <h4
+                                    class="text-sm font-bold text-gray-200 group-hover:text-amber-300 transition-colors line-clamp-2">
+                                    ChatGPT Commands List &amp; Slash Shortcuts (2026 Cheatsheet)</h4>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <footer class="liquid-glass-dark border-t border-white/10 pt-20 pb-24 md:pb-12 relative overflow-hidden mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-white/10">
+                <div class="lg:col-span-2 space-y-6">
+                    <a href="../index.html#home" class="flex items-center gap-3">
+                        <img loading="lazy" src="../images/logo.svg" alt="VitableTech Logo" class="h-10 w-10" width="40"
+                            height="40" onerror="this.style.display='none'" />
+                        <div>
+                            <span class="text-2xl font-bold tracking-tight text-white">Vitable<span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">Tech</span></span>
+                            <span class="block text-xs text-gray-400 font-medium">Global Enterprise SaaS
+                                Architecture</span>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        Empowering businesses with custom software, web applications, and cutting-edge AI digital
+                        solutions globally.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://github.com/vitabletech" target="_blank" aria-label="GitHub"
+                            class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/company/vitabletech/" target="_blank" aria-label="LinkedIn"
+                            class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-blue-400/50 hover:bg-blue-500/10 transition-all"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/vitabletech" target="_blank" aria-label="Twitter X"
+                            class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-violet-400/50 hover:bg-violet-500/10 transition-all"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@vitabletech" target="_blank" aria-label="YouTube"
+                            class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-red-400/50 hover:bg-red-500/10 transition-all"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                    <!-- Justdial Review -->
+                    <div class="pt-5">
+                        <a href="https://www.justdial.com/Gwalior/vitabletech-in-Hazira/9999PX751-X751-260106122920-H2R8_BZDET/writereview?&utm_campaign=LBQR&utm_medium=referral&utm_source=QR_Code?via=scode"
+                            target="_blank"
+                            class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all group w-max max-w-full">
+                            <div class="bg-white p-1 rounded-lg">
+                                <img src="../images/justdial-qr.png" alt="Scan to Review"
+                                    class="w-12 h-12 rounded-md group-hover:scale-105 transition-transform" />
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-white text-xs font-bold tracking-wide">Review us on Justdial</span>
+                                <div class="flex text-yellow-400 text-[10px] gap-0.5 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-semibold mb-6 tracking-wider uppercase">Navigation</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="../about.html" class="text-gray-400 hover:text-cyan-300 transition-colors">About
+                                Us</a></li>
+                        <li><a href="../services/index.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Services</a></li>
+                        <li><a href="../projects.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Projects & Work</a></li>
+                        <li><a href="../portfolio.html" class="text-gray-400 hover:text-cyan-300 transition-colors">Live
+                                Portfolio</a></li>
+                        <li><a href="../insights.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Insights & Blog</a></li>
+                        <li><a href="../pricing.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-semibold mb-6 tracking-wider uppercase">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="../services/ai-machine-learning.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">AI & LLM Solutions</a></li>
+                        <li><a href="../services/custom-software.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Custom Software</a></li>
+                        <li><a href="../services/web-development.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Web Development</a></li>
+                        <li><a href="../services/mobile-app.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Mobile App Development</a>
+                        </li>
+                        <li><a href="../services/devops-cloud.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Cloud & DevOps</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-sm font-semibold mb-6 tracking-wider uppercase">Legal & Help</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="../contact.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Support & Contact</a></li>
+                        <li><a href="../policies/privacy-policy.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Privacy Policy</a></li>
+                        <li><a href="../policies/terms-and-conditions.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Terms of Service</a></li>
+                        <li><a href="../policies/return-refund-policy.html"
+                                class="text-gray-400 hover:text-cyan-300 transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© 2026 VitableTech Solutions. All rights reserved.</p>
+                <p>Engineered for global scale with passion and precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop"
+        class="fixed inset-0 bg-black/80 backdrop-blur-md z-[90] hidden transition-opacity duration-300 opacity-0">
+    </div>
+
+    <!-- iOS Native Side Drawer / Full Screen Mobile Menu -->
+    <aside id="mobile-drawer"
+        class="fixed top-0 right-0 h-full w-[280px] sm:w-[320px] bg-slate-950/98 border-l border-white/15 backdrop-blur-3xl z-[100] shadow-[0_0_50px_rgba(0,0,0,0.9)] transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 p-1 flex items-center justify-center shadow-lg">
+                    <img loading="lazy" src="../images/logo.svg" alt="Logo" class="w-5 h-5" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-white text-base tracking-tight leading-none">Vitable<span
+                            class="text-cyan-400">Tech</span></span>
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 mt-0.5">Enterprise SaaS</span>
+                </div>
+            </div>
+            <button id="close-drawer-btn" aria-label="Close Mobile Menu"
+                class="w-9 h-9 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-all active:scale-90">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-5 px-4 space-y-1 custom-scrollbar">
+            <a href="../index.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-home text-cyan-400 w-5 text-center"></i>
+                <span>Home</span>
+            </a>
+            <a href="../about.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-info-circle text-cyan-400 w-5 text-center"></i>
+                <span>About</span>
+            </a>
+            <a href="../services/index.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-layer-group text-cyan-400 w-5 text-center"></i>
+                <span>Services</span>
+            </a>
+            <a href="../projects.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-briefcase text-cyan-400 w-5 text-center"></i>
+                <span>Projects & Work</span>
+            </a>
+            <a href="../portfolio.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-desktop text-cyan-400 w-5 text-center"></i>
+                <span>Live Portfolio</span>
+            </a>
+            <a href="../insights.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-400/30 transition-all group">
+                <i class="fas fa-lightbulb text-cyan-400 w-5 text-center"></i>
+                <span>Insights & Blog</span>
+            </a>
+            <a href="../pricing.html"
+                class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-cyan-500/15 hover:to-blue-500/15 hover:border-cyan-400/30 transition-all group">
+                <i class="fas fa-tags text-cyan-400 w-5 text-center"></i>
+                <span>Pricing</span>
+            </a>
+        </nav>
+
+        <!-- Drawer Footer CTA -->
+        <div class="p-5 border-t border-white/10 bg-white/[0.02] space-y-3">
+            <a href="../contact.html"
+                class="w-full shiny-btn py-3.5 rounded-xl font-bold text-sm text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] flex items-center justify-center gap-2 border border-white/20 active:scale-[0.98] transition-transform">
+                <span>Start Your Project</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </a>
+            <div class="text-center">
+                <span class="text-[10px] text-gray-500 font-medium">Headquartered in India</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- iOS Native Bottom Navigation Bar -->
+    <nav id="ios-bottom-nav"
+        class="md:hidden fixed bottom-0 left-0 w-full z-[80] pb-safe pt-2 px-2 liquid-glass-dark border-t-0 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] transition-all duration-300">
+        <div class="flex justify-around items-center max-w-md mx-auto">
+            <a href="../index.html"
+                class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all text-gray-400 hover:text-white glass-nav-item">
+                <i class="fas fa-home text-lg"></i>
+                <span class="text-[10px] mt-1 tracking-tight">Home</span>
+            </a>
+            <a href="../services/index.html"
+                class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all text-gray-400 hover:text-white glass-nav-item">
+                <i class="fas fa-layer-group text-lg"></i>
+                <span class="text-[10px] mt-1 tracking-tight">Services</span>
+            </a>
+            <a href="../projects.html"
+                class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all text-gray-400 hover:text-white glass-nav-item">
+                <i class="fas fa-briefcase text-lg"></i>
+                <span class="text-[10px] mt-1 tracking-tight">Projects</span>
+            </a>
+            <a href="../insights.html"
+                class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all text-cyan-400 font-bold scale-105 active glass-nav-item">
+                <i class="fas fa-newspaper text-lg drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]"></i>
+                <span class="text-[10px] mt-1 tracking-tight">Blog</span>
+            </a>
+            <button id="bottom-nav-menu-btn" aria-label="Open Menu"
+                class="flex flex-col items-center py-1.5 px-3 rounded-xl text-gray-400 hover:text-white transition-all active:scale-95 focus:outline-none glass-nav-item">
+                <i class="fas fa-bars text-lg text-cyan-400"></i>
+                <span class="text-[10px] mt-1 tracking-tight text-cyan-400 font-semibold">Menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FLOATING BACK TO TOP BUTTON -->
+    <button id="back-to-top-btn" aria-label="Scroll Back to Top"
+        class="fixed bottom-20 md:bottom-8 right-6 z-50 w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-600 border border-white/20 text-white shadow-[0_0_25px_rgba(249,115,22,0.5)] hover:shadow-[0_0_35px_rgba(249,115,22,0.7)] hover:scale-110 active:scale-95 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none flex items-center justify-center group">
+        <svg class="w-5 h-5 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        // Mobile Drawer Controller
+        function initMobileNavigation() {
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const bottomMenuBtn = document.getElementById("bottom-nav-menu-btn");
+            const drawer = document.getElementById("mobile-drawer");
+            const backdrop = document.getElementById("mobile-drawer-backdrop");
+            const closeBtn = document.getElementById("close-drawer-btn");
+
+            function openDrawer() {
+                if (!drawer || !backdrop) return;
+                backdrop.classList.remove("hidden");
+                setTimeout(() => backdrop.classList.remove("opacity-0"), 10);
+                drawer.classList.remove("translate-x-full");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeDrawer() {
+                if (!drawer || !backdrop) return;
+                drawer.classList.add("translate-x-full");
+                backdrop.classList.add("opacity-0");
+                setTimeout(() => {
+                    backdrop.classList.add("hidden");
+                    document.body.style.overflow = "";
+                }, 300);
+            }
+
+            if (mobileBtn) mobileBtn.addEventListener("click", openDrawer);
+            if (bottomMenuBtn) bottomMenuBtn.addEventListener("click", openDrawer);
+            if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+            if (backdrop) backdrop.addEventListener("click", closeDrawer);
+            if (drawer) {
+                drawer.querySelectorAll("a").forEach(link => {
+                    link.addEventListener("click", closeDrawer);
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMobileNavigation);
+        } else {
+            initMobileNavigation();
+        }
+
+        // Back to top controller
+        document.addEventListener('DOMContentLoaded', () => {
+            const backToTopBtn = document.getElementById('back-to-top-btn');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                        backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                        backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    }
+                });
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6ae4af08dc4b23347380c3b5/1k66knejq';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+    <script defer src="../js/vitable-campaigns.js"></script>
+</body>
+
+</html>
