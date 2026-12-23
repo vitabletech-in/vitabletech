@@ -6,6 +6,11 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://vitabletech.in/blog/nodejs-26-json-parse-vulnerability-cve-2026-143945-fix-guide.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://vitabletech.in/blog/test-csp-response-header-overrides-chrome-devtools.html</loc>
     <lastmod>2026-12-10T00:22:00+05:30</lastmod>
     <priority>0.95</priority>
