@@ -57,43 +57,160 @@
     {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "BlogPosting",
-          "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html#article",
-          "isPartOf": {"@type": "WebPage", "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html"},
-          "headline": "How to Download Instagram Reels with Node.js (Graph API vs yt-dlp) and Auto-Upload to YouTube Shorts",
-          "description": "Download your own Instagram Reels with Node.js using the official Instagram Graph API media_url field or yt-dlp with browser cookies, then auto-upload them as YouTube Shorts. Working code, permissions, limits and legal notes.",
-          "image": "https://vitabletech.in/images/blog-images/download-instagram-reels-nodejs-graph-api-yt-dlp-guide.jpg",
-          "author": {"@type": "Organization", "name": "VitableTech", "url": "https://vitabletech.in"},
-          "publisher": {"@type": "Organization", "name": "VitableTech", "logo": {"@type": "ImageObject", "url": "https://vitabletech.in/images/logo.svg"}},
-          "datePublished": "2026-12-25",
-          "dateModified": "2026-12-25",
-          "articleSection": "Web Development & Automation",
-          "keywords": "download instagram reels nodejs, instagram graph api, yt-dlp, youtube shorts automation"
-        },
-        {
-          "@type": "HowTo",
-          "name": "How to Download Instagram Reels with Node.js",
-          "step": [
-            {"@type": "HowToStep", "position": 1, "name": "Choose the method", "text": "Use the official Instagram Graph API for your own professional account, or yt-dlp with browser cookies for a quick one-off download of content you own or may use."},
-            {"@type": "HowToStep", "position": 2, "name": "List your media via Graph API", "text": "Call GET /me/media or /IG_ID/media with fields id,media_type,media_product_type,media_url,permalink,caption,timestamp and filter media_product_type REELS."},
-            {"@type": "HowToStep", "position": 3, "name": "Download the media_url file in Node.js", "text": "Fetch each media_url with Node.js fetch and stream it to a local MP4 file. The URL is temporary, so download promptly."},
-            {"@type": "HowToStep", "position": 4, "name": "Upload to YouTube as a Short", "text": "Upload the vertical MP4 with the YouTube Data API videos.insert, set privacyStatus private with a publishAt schedule, and add #Shorts to the title or description."}
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html#faq",
-          "mainEntity": [
-            {"@type": "Question", "name": "Can I download Instagram Reels with the official API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for your own Instagram professional (Business or Creator) account. The Graph API media endpoint returns a media_url field for each video and Reel, which your Node.js code can download. Personal accounts are not supported by the API."}},
-            {"@type": "Question", "name": "Graph API or yt-dlp: which should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Graph API for automation you will run repeatedly on accounts you own or manage: it is official and stable. Use yt-dlp for a quick one-off download; it usually needs your logged-in browser cookies for Instagram and can break when Instagram changes its pages."}},
-            {"@type": "Question", "name": "Why does yt-dlp need cookies for Instagram?", "acceptedAnswer": {"@type": "Answer", "text": "Instagram puts most content behind a login wall and rate-limits anonymous requests. Passing --cookies-from-browser chrome lets yt-dlp use your logged-in browser session. Keep volume low, because aggressive fetching can get that account action-blocked."}},
-            {"@type": "Question", "name": "Is downloading Reels legal?", "acceptedAnswer": {"@type": "Answer", "text": "Downloading your own content, or content you have permission to use, is fine. Downloading and re-uploading other creators' Reels without permission can infringe copyright and break Instagram's terms. Licensed music in a Reel may also get a Content ID claim on YouTube."}},
-            {"@type": "Question", "name": "Can Node.js auto-upload Reels to YouTube Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The YouTube Data API v3 videos.insert endpoint uploads a vertical MP4; add #Shorts and schedule with status.publishAt while privacyStatus is private. Note the daily upload quota and that unverified API projects may have uploads locked private."}}
-          ]
-        }
+            {
+                  "@type": "BlogPosting",
+                  "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html#article",
+                  "isPartOf": {
+                        "@type": "WebPage",
+                        "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html"
+                  },
+                  "headline": "How to Download Instagram Reels with Node.js (Graph API vs yt-dlp) and Auto-Upload to YouTube Shorts",
+                  "description": "Download your own Instagram Reels with Node.js using the official Instagram Graph API media_url field or yt-dlp with browser cookies, then auto-upload them as YouTube Shorts. Working code, permissions, limits and legal notes.",
+                  "image": "https://vitabletech.in/images/blog-images/download-instagram-reels-nodejs-graph-api-yt-dlp-guide.jpg",
+                  "author": {
+                        "@type": "Organization",
+                        "name": "VitableTech",
+                        "url": "https://vitabletech.in"
+                  },
+                  "publisher": {
+                        "@type": "Organization",
+                        "name": "VitableTech",
+                        "logo": {
+                              "@type": "ImageObject",
+                              "url": "https://vitabletech.in/images/logo.svg"
+                        }
+                  },
+                  "datePublished": "2026-12-25",
+                  "dateModified": "2026-12-25",
+                  "articleSection": "Web Development & Automation",
+                  "keywords": "download instagram reels nodejs, instagram graph api, yt-dlp, youtube shorts automation"
+            },
+            {
+                  "@type": "HowTo",
+                  "name": "How to Download Instagram Reels with Node.js",
+                  "step": [
+                        {
+                              "@type": "HowToStep",
+                              "position": 1,
+                              "name": "Choose the method",
+                              "text": "Use the official Instagram Graph API for your own professional account, or yt-dlp with browser cookies for a quick one-off download of content you own or may use."
+                        },
+                        {
+                              "@type": "HowToStep",
+                              "position": 2,
+                              "name": "List your media via Graph API",
+                              "text": "Call GET /me/media or /IG_ID/media with fields id,media_type,media_product_type,media_url,permalink,caption,timestamp and filter media_product_type REELS."
+                        },
+                        {
+                              "@type": "HowToStep",
+                              "position": 3,
+                              "name": "Download the media_url file in Node.js",
+                              "text": "Fetch each media_url with Node.js fetch and stream it to a local MP4 file. The URL is temporary, so download promptly."
+                        },
+                        {
+                              "@type": "HowToStep",
+                              "position": 4,
+                              "name": "Upload to YouTube as a Short",
+                              "text": "Upload the vertical MP4 with the YouTube Data API videos.insert, set privacyStatus private with a publishAt schedule, and add #Shorts to the title or description."
+                        }
+                  ]
+            },
+            {
+                  "@type": "FAQPage",
+                  "@id": "https://vitabletech.in/blog/download-instagram-reels-nodejs-graph-api-yt-dlp-youtube-shorts-guide.html#faq",
+                  "mainEntity": [
+                        {
+                              "@type": "Question",
+                              "name": "Can I download Instagram Reels with the official API?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes, for your own Instagram professional (Business or Creator) account. The Graph API media endpoint returns a media_url field for each video and Reel, which your Node.js code can download directly. Personal accounts are not supported by the API."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can I download another creator's Instagram Reel?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Technically, a public Reel can often be fetched with yt-dlp, but that does not make it yours to reuse. The Graph API only gives media for accounts you own or manage — there is no official way to download another creator's Reel. Re-uploading someone else's Reel without permission is copyright infringement: the creator can file a DMCA takedown, and repeated uploads can earn copyright strikes on YouTube or Instagram. Seedha rule: only download and repost your own content, licensed content, or content where you have the creator's clear permission."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can I download Reels from a private Instagram account?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Private account content is not available through the Graph API, and yt-dlp can only access it if your logged-in account already follows that private account — and even then, downloading and reposting it without permission breaks copyright and Instagram's terms. There is no legitimate tool that bypasses a private account, and any site promising that is a scam or malware risk."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Will the downloaded Reel be original quality, without a watermark?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. The Graph API media_url points to the original uploaded file, so you get full quality with no Instagram watermark and no username overlay. With yt-dlp, use the default best format (or -f best) to get the highest available resolution, usually 720x1280 or 1080x1920 for Reels. Avoid random downloader websites — they often re-encode, lower the quality, or add their own watermark."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Graph API or yt-dlp: which should I use?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use the Graph API for automation you will run repeatedly on accounts you own or manage: it is official, stable and safe for your account. Use yt-dlp for a quick one-off download of content you own or may use; it usually needs your logged-in browser cookies for Instagram and can break when Instagram changes its pages."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Does the Instagram Graph API need app review?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "For your own account, usually no. With Standard Access you can add your own Instagram professional account as a tester/role on your Meta app and use instagram_business_basic (or instagram_basic) permissions without full app review. App review for Advanced Access is needed only when other people's accounts will connect to your app — for example, if you build a public SaaS tool. Long-lived tokens last about 60 days and can be refreshed before they expire."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "yt-dlp shows a login wall or rate-limit error. How do I fix it?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Instagram blocks anonymous and fast requests. Pass your logged-in session with --cookies-from-browser chrome (or your browser name), slow down with --sleep-requests 2 and --sleep-interval 5, and download in small batches instead of hundreds at once. If you still get 'rate-limit reached' or 'login required', wait a few hours — hammering retries can get your account action-blocked. For daily automation, switch to the Graph API instead of fighting the login wall."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Is downloading Instagram Reels legal?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Downloading your own Reels for backup, editing or cross-posting to your own YouTube channel is fine. Downloading for personal viewing is a grey area in many places, but redistributing — re-uploading, selling, or using in ads — someone else's Reel without permission infringes copyright and violates Instagram's Terms of Use. Music is separate: a Reel with licensed music does not give you a licence to reuse that song elsewhere."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Will YouTube give a copyright claim or strike for a re-uploaded Reel's music?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Usually a Content ID claim, not a strike. If your Reel uses licensed/trending music, YouTube may claim the audio: the Short stays public and visible, but ad revenue (if any) goes to the music owner, and in some countries it may be muted or blocked. A copyright strike is more serious and typically comes from a formal DMCA takedown by the owner — for example, re-uploading another creator's video. Three strikes can terminate a channel, so claims on music are manageable, but copying creators' videos is not."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "How many Reels can I upload to YouTube Shorts per day?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "YouTube limits daily uploads, especially on new channels — around 10 uploads in 24 hours is a common limit before you see 'Daily upload limit reached, try again in 24 hours'. The smart way: upload in batches and schedule each Short with publishAt (for example, 2 per day at 12 PM and 7 PM IST) instead of publishing everything at once. Scheduling also performs better than dumping 20 Shorts in one day. The YouTube Data API has its own daily quota too, so plan uploads across days."
+                              }
+                        },
+                        {
+                              "@type": "Question",
+                              "name": "Can Node.js auto-upload Reels to YouTube Shorts?",
+                              "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. The YouTube Data API v3 videos.insert endpoint uploads a vertical MP4; add #Shorts to the title or description and schedule with status.publishAt while privacyStatus is private. Note the daily upload limit above, and that unverified API projects may have uploads locked private until Google audits the project."
+                              }
+                        }
+                  ]
+            }
       ]
-    }
+}
     </script>
 </head>
 <body class="font-sans text-gray-300 bg-dark overflow-x-hidden selection:bg-primary/30 selection:text-white">
@@ -324,23 +441,47 @@ await youtube.videos.insert({
                     <div class="space-y-4 my-8">
                         <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
                             <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Can I download Instagram Reels with the official API?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
-                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Yes, for your own Instagram professional (Business or Creator) account. The Graph API media endpoint returns a media_url for each Reel, which Node.js can download directly. Personal accounts are not supported.</p>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Yes, for your own Instagram professional (Business or Creator) account. The Graph API media endpoint returns a media_url field for each video and Reel, which your Node.js code can download directly. Personal accounts are not supported by the API.</p>
                         </details>
                         <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
-                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Graph API or yt-dlp — which should I use?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
-                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Graph API for repeated automation on accounts you own or manage — official and stable. yt-dlp for a quick one-off download, accepting that it needs browser cookies and can break when Instagram changes its pages.</p>
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Can I download another creator&#x27;s Instagram Reel?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Technically, a public Reel can often be fetched with yt-dlp, but that does not make it yours to reuse. The Graph API only gives media for accounts you own or manage — there is no official way to download another creator&#x27;s Reel. Re-uploading someone else&#x27;s Reel without permission is copyright infringement: the creator can file a DMCA takedown, and repeated uploads can earn copyright strikes on YouTube or Instagram. Seedha rule: only download and repost your own content, licensed content, or content where you have the creator&#x27;s clear permission.</p>
                         </details>
                         <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
-                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Why does yt-dlp need cookies for Instagram?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
-                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Instagram puts most content behind a login wall and rate-limits anonymous requests. --cookies-from-browser lets yt-dlp use your logged-in session. Keep volume low so your account is not action-blocked.</p>
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Can I download Reels from a private Instagram account?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">No. Private account content is not available through the Graph API, and yt-dlp can only access it if your logged-in account already follows that private account — and even then, downloading and reposting it without permission breaks copyright and Instagram&#x27;s terms. There is no legitimate tool that bypasses a private account, and any site promising that is a scam or malware risk.</p>
                         </details>
                         <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
-                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Is downloading Reels legal?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
-                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Your own content, or content you have permission to use — yes. Re-uploading other creators' Reels without permission can infringe copyright and break Instagram's terms. Licensed music may get a Content ID claim on YouTube.</p>
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Will the downloaded Reel be original quality, without a watermark?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Yes. The Graph API media_url points to the original uploaded file, so you get full quality with no Instagram watermark and no username overlay. With yt-dlp, use the default best format (or -f best) to get the highest available resolution, usually 720x1280 or 1080x1920 for Reels. Avoid random downloader websites — they often re-encode, lower the quality, or add their own watermark.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Graph API or yt-dlp: which should I use?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Use the Graph API for automation you will run repeatedly on accounts you own or manage: it is official, stable and safe for your account. Use yt-dlp for a quick one-off download of content you own or may use; it usually needs your logged-in browser cookies for Instagram and can break when Instagram changes its pages.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Does the Instagram Graph API need app review?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">For your own account, usually no. With Standard Access you can add your own Instagram professional account as a tester/role on your Meta app and use instagram_business_basic (or instagram_basic) permissions without full app review. App review for Advanced Access is needed only when other people&#x27;s accounts will connect to your app — for example, if you build a public SaaS tool. Long-lived tokens last about 60 days and can be refreshed before they expire.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>yt-dlp shows a login wall or rate-limit error. How do I fix it?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Instagram blocks anonymous and fast requests. Pass your logged-in session with --cookies-from-browser chrome (or your browser name), slow down with --sleep-requests 2 and --sleep-interval 5, and download in small batches instead of hundreds at once. If you still get &#x27;rate-limit reached&#x27; or &#x27;login required&#x27;, wait a few hours — hammering retries can get your account action-blocked. For daily automation, switch to the Graph API instead of fighting the login wall.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Is downloading Instagram Reels legal?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Downloading your own Reels for backup, editing or cross-posting to your own YouTube channel is fine. Downloading for personal viewing is a grey area in many places, but redistributing — re-uploading, selling, or using in ads — someone else&#x27;s Reel without permission infringes copyright and violates Instagram&#x27;s Terms of Use. Music is separate: a Reel with licensed music does not give you a licence to reuse that song elsewhere.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Will YouTube give a copyright claim or strike for a re-uploaded Reel&#x27;s music?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Usually a Content ID claim, not a strike. If your Reel uses licensed/trending music, YouTube may claim the audio: the Short stays public and visible, but ad revenue (if any) goes to the music owner, and in some countries it may be muted or blocked. A copyright strike is more serious and typically comes from a formal DMCA takedown by the owner — for example, re-uploading another creator&#x27;s video. Three strikes can terminate a channel, so claims on music are manageable, but copying creators&#x27; videos is not.</p>
+                        </details>
+                        <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
+                            <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>How many Reels can I upload to YouTube Shorts per day?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">YouTube limits daily uploads, especially on new channels — around 10 uploads in 24 hours is a common limit before you see &#x27;Daily upload limit reached, try again in 24 hours&#x27;. The smart way: upload in batches and schedule each Short with publishAt (for example, 2 per day at 12 PM and 7 PM IST) instead of publishing everything at once. Scheduling also performs better than dumping 20 Shorts in one day. The YouTube Data API has its own daily quota too, so plan uploads across days.</p>
                         </details>
                         <details class="group bg-slate-900/60 rounded-xl border border-white/10 p-5 open:border-cyan-400/40 transition-colors">
                             <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center group-hover:text-cyan-300"><span>Can Node.js auto-upload Reels to YouTube Shorts?</span><span class="text-cyan-400 group-open:rotate-180 transition-transform"><i class="fas fa-arrow-down"></i></span></summary>
-                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Yes, with the YouTube Data API v3 videos.insert endpoint, #Shorts in the title and publishAt scheduling. Watch the daily upload limit, and note unverified API projects may have uploads locked private. Want this built for your channel? <a href="../contact.html" class="text-cyan-300 hover:text-white underline font-semibold">Contact VitableTech</a>.</p>
+                            <p class="mt-3 text-sm text-gray-300 leading-relaxed">Yes. The YouTube Data API v3 videos.insert endpoint uploads a vertical MP4; add #Shorts to the title or description and schedule with status.publishAt while privacyStatus is private. Note the daily upload limit above, and that unverified API projects may have uploads locked private until Google audits the project.</p>
                         </details>
                     </div>
 
