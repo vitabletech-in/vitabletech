@@ -391,6 +391,9 @@
     <script>
         // Portfolio Data
         const projects = [
+            // Flagship Showcase
+            { id: 'hansvidiaries', category: 'featured', name: 'Hansvi Diaries', url: 'https://hansvidiaries.vitabletech.in', tag: 'PWA Showcase', img: './images/blog-images/hansvi-diaries-hero-guide.jpg', desc: 'Parent-managed baby diary, brand model portfolio & 17 free offline-ready parenting tools' },
+
             // Client Sites
             { id: 'lazyshopper', category: 'clients', name: 'Lazy Shopper', url: 'https://www.lazyshopper.in/', tag: 'Client', desc: 'E-commerce and shopping portal' },
             { id: 'welcomehome', category: 'clients', name: 'Welcome Home Social', url: 'https://welcomehomesocial.com', tag: 'Client', desc: 'Digital marketing agency website' },
@@ -514,7 +517,7 @@
                         </div>
 
                         <!-- PRIMARY SCREENSHOT LAYER -->
-                        <img src="${getScreenshotUrl(p.url)}" alt="${p.name} Preview" class="w-full h-full object-cover object-top relative z-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 bg-slate-900" loading="lazy" onerror="this.style.display='none'">
+                        <img src="${p.img || getScreenshotUrl(p.url)}" alt="${p.name} Preview" class="w-full h-full object-cover object-top relative z-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 bg-slate-900" loading="lazy" onerror="this.style.display='none'">
                         
                         <!-- Overlay Action Button -->
                         <div class="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px]">
