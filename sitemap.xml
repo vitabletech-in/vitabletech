@@ -6,6 +6,11 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://vitabletech.in/blog/node-tar-npm-tar-security-update-8-2-3-cve-2026-162048-fix-guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://vitabletech.in/blog/node-forge-1-6-0-security-update-tls-certificate-fix-guide.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.95</priority>
